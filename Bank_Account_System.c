@@ -64,6 +64,18 @@ int find_account(int account_number){
 }
 
 
+void display_accounts(){
+
+    printf("\nDisplaying all accounts information \n");
+
+    for (int i=0;i<ACCOUNT_COUNT;i++){
+        printf("\nACC No. %d \n",arr[i].id);
+        printf("Balance :%lld \n",arr[i].balance);
+    }
+}
+
+
+
 
 
 
