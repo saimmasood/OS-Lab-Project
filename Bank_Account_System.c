@@ -173,6 +173,53 @@ void display_pending_transactions(){
 
 
 
+int main(){
+
+    initialize_accounts();
+
+    int choice;
+
+    while(1){
+
+        printf("\n========== BANK MANAGEMENT SYSTEM ==========\n");
+        printf("\n1. Display All Accounts");
+        printf("\n2. Add Transaction");
+        printf("\n3. Display Pending Transactions");
+        printf("\n4. Process Pending Transactions");
+        printf("\n5. Exit");
+
+        printf("\n\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        if(choice == 1){
+            display_accounts();
+        }
+
+        else if(choice == 2){
+            add_transaction();
+        }
+
+        else if(choice == 3){
+            display_pending_transactions();
+        }
+
+        else if(choice == 4){
+            printf("\n ISRAR Bhai karain gy ye.\n");
+        }
+
+        else if(choice == 5){
+            printf("\nExiting!\n");
+            return 0;
+        }
+
+        else{
+            printf("\nInvalid choice! select (1 and 5).\n");
+        }
+    }
+
+    return 0;
+}
+
 
 
 
