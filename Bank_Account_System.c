@@ -39,6 +39,35 @@ int next_transaction_id=1;
 
 
 
+void initialize_accounts(){
+    arr[0].id=1;
+    arr[0].balance=10000;
+
+    arr[1].id=2;
+    arr[1].balance=20000;
+
+    arr[2].id=3;
+    arr[2].balance=30000;
+}
+
+int find_account(int account_number){
+    
+    for(int i=0;i<ACCOUNT_COUNT;i++){
+
+        if (arr[i].id==account_number){
+            return i;
+        }
+    }
+    printf("No Account with ACC No. %d found \n",account_number);
+    return -1;
+
+}
+
+
+
+
+
+
 
 
 
