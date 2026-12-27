@@ -26,7 +26,7 @@ typedef enum{
 typedef struct Transaction{
     int transaction_id;
     int account_index;
-    int ammount;
+    long long amount;
     TransactionType type;
 }Transaction;
 
@@ -58,7 +58,7 @@ int find_account(int account_number){
             return i;
         }
     }
-    printf("No Account with ACC No. %d found \n",account_number);
+    printf("\nNo Account with ACC No. %d found \n",account_number);
     return -1;
 
 }
@@ -74,6 +74,75 @@ void display_accounts(){
     }
 }
 
+
+void add_transaction(){
+
+    if (pending_count >=MAX_QUEUE_SIZE){
+        printf("\nTransaction Queue is FUll, process transaction first! \n");
+        return;
+    }
+    else{
+
+        int account_number;
+
+        printf("\nEnter the account number (1-%d):",ACCOUNT_COUNT);
+        scanf("%d",&account_number);
+
+        int index=find_account(account_number);
+
+        if(index==-1){
+            return;
+        }
+
+        TransactionType type;
+
+        while(1){
+            printf("\nEnter the Transaction Type (1-3):\n");
+            printf("1.Deposit\n");
+            printf("2.Withdraw\n");
+            printf("3.Inquiry\n");
+
+            scanf("%d", &type);
+
+            if(type!=Deposit && type!=Withdraw && type != Inquiry){
+                printf("Please enter between (1-3) !\n");
+                continue;
+            }
+            break;
+        }
+
+        long long amount=0;
+        if(type == Deposit || type == Withdraw){
+
+            printf("\nEnter the transaction amount :");
+            scanf("%lld",&amount);
+
+            if(amount <= 0){
+                printf("\nAmount must be greater than zero!\n");
+                return;
+            }
+        }
+
+        pending[pending_count].account_index=index;
+        pending[pending_count].transaction_id=next_transaction_id++;
+        pending[pending_count].amount=amount;
+        pending[pending_count].type=type;
+
+        pending_count++;
+
+        printf("\nTransaction Added Successfully! \n");
+    }
+
+}
+
+
+// void display_pending_transactions(){
+
+//     if(pending_count==0){
+//         printf("Pending Transactions Queue is ")
+//     }
+
+// }
 
 
 
