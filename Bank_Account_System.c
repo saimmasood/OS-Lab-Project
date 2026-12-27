@@ -136,13 +136,38 @@ void add_transaction(){
 }
 
 
-// void display_pending_transactions(){
+void display_pending_transactions(){
 
-//     if(pending_count==0){
-//         printf("Pending Transactions Queue is ")
-//     }
+    if(pending_count==0){
+        printf("\nPending Transactions Queue is empty! \n");
+        return;
+    }
 
-// }
+    printf("\nDisplaying all the Pending Transactions Queue! \n");
+
+    for (int i=0; i < pending_count; i++){
+
+        printf("\nTransaction Id :%d",pending[i].transaction_id);
+        printf("\nTransaction Amount :%lld",pending[i].amount);
+
+        //printf("\nTransaction Type :%d",pending[i].type);    // commented it because it was printing the ids like 1,2 not the string types lie deposit or withdraw
+
+        if( pending[i].type == Deposit){
+            printf("\nTransaction Type : Deposit");
+        }
+        else if( pending[i].type == Withdraw ){
+            printf("\nTransaction Type : Withdraw");
+        }
+        else if( pending[i].type == Inquiry ){
+            printf("\nTransaction Type : Inquiry");
+        }
+
+        printf("\nAccount Number :%d",arr[pending[i].account_index].id);      // transaction pendind queue k (i) index walay transaction index ko nikala hai , or us k zariye se Account array mai se accout number nikala hai , just like this arr[i] but the i came from the pending transaction array
+
+        printf("\n------------------------\n");
+    }
+
+}
 
 
 
