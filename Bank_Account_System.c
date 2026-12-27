@@ -21,19 +21,19 @@ typedef enum{
     Withdraw=2,
     Inquiry=3
 
-} TRANSACTIONTYPE;
+} TransactionType;
 
-typedef  struct Transaction{
+typedef struct Transaction{
     int transaction_id;
     int account_index;
     int ammount;
-    TRANSACTIONTYPE type;
-}
+    TransactionType type;
+}Transaction;
 
 
-ACCOUNT arr[ACCOUNT_COUNT];
+Account arr[ACCOUNT_COUNT];
 
-Transaction[MAX_QUEUE_SIZE];
+Transaction pending[MAX_QUEUE_SIZE];
 int pending_count=0;
 int next_transaction_id=1;
 
